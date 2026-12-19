@@ -42,6 +42,8 @@ Definitions and interpretation limits are documented in the
 
 ## Quick start
 
+Use Python 3.11 or 3.12 for the pinned environment.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -141,7 +143,7 @@ PDF with qpdf, Ghostscript, Poppler, PDFium, and macOS PDFKit before publication
 
 ## Automation
 
-- `CI` runs tests on Python 3.10 and 3.11, a strict all-region build, a
+- `CI` runs tests on Python 3.11 and 3.12, a strict all-region build, a
   reproducibility check, dependency auditing, SBOM generation, and secret scans.
 - `Update all regional data` refreshes one fixed automation branch and opens one
   update PR only after all regions pass validation.
