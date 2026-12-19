@@ -2,8 +2,9 @@
 
 Part of [mAI Economy](https://www.toppymicros.com/Economy_AI_ERA.html), a research
 program on credit creation and AI-assisted window guidance. The
-[research plan](docs/mai_research_program.md) defines the next model and
-experiments. The current measurement results below do not validate guidance.
+[synthetic benchmark](docs/mai_benchmark.md) compares six policies under eight
+behavioral assumptions. The [research plan](docs/mai_research_program.md)
+separates these experiments from the empirical measurements below.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17563220.svg)](https://doi.org/10.5281/zenodo.17563220)
 
