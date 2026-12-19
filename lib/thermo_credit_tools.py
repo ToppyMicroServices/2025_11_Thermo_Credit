@@ -125,8 +125,6 @@ def build_repo_compute_payload(region: str, limit: int | None = None) -> dict[st
     if region not in REGION_SPECS:
         raise ValueError(f"Unsupported repo region: {region}")
     frame, source = load_region_frame(ROOT / "site", region)
-    if limit is not None and limit > 0:
-        frame = frame.tail(limit)
     scale_candidates = (
         ("primary_positive_flow", "C_t_primary", "C_t")
         if region == "jp"
@@ -152,6 +150,9 @@ def build_repo_compute_payload(region: str, limit: int | None = None) -> dict[st
         if observation["credit_scale"] is not None and observation["allocation_share"] is not None:
             observations.append(observation)
 
+    # A new quarter may be present before both required series are populated.
+    if limit is not None and limit > 0:
+        observations = observations[-limit:]
     spec = REGION_SPECS[region]
     return {
         "region": region,

@@ -3,6 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from lib.thermo_credit_tools import (
@@ -83,6 +84,23 @@ def test_compare_regimes_reports_plain_period_difference() -> None:
     )
     assert result["change_b_minus_a"]["allocation_share"] == -0.1
     assert "not a causal estimate" in result["limitations"][1]
+
+
+def test_repo_limit_counts_usable_observations(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Current-period credit or allocation figures can arrive after the date row.
+    panel = pd.DataFrame({
+        "date": ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31", "2026-03-31"],
+        "primary_positive_flow": [1.0, 2.0, None, 4.0, 5.0],
+        "q_t": [0.4, 0.5, 0.6, 0.7, None],
+    })
+    monkeypatch.setattr(
+        "lib.thermo_credit_tools.load_region_frame",
+        lambda site, region: (panel, "site/indicators_jp.csv"),
+    )
+    rows = build_repo_compute_payload("jp", limit=2)["observations"]
+    assert [row["date"] for row in rows] == ["2025-06-30", "2025-12-31"]
+    assert [row["credit_scale"] for row in rows] == [2.0, 4.0]
+    assert len(build_repo_compute_payload("jp", limit=8)["observations"]) == 3
 
 
 def test_repo_payload_and_cli_use_current_jp_semantics() -> None:
