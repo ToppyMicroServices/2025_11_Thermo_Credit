@@ -1,6 +1,6 @@
 # Thermo Credit
 
-[mAI Economy](https://www.toppymicros.com/Economy_AI_ERA_ja.html)は、信用創造を基礎に金融を捉え直し、AI版の窓口指導を研究する計画です。Thermo Creditはその測定基盤を担います。[研究計画](docs/mai_research_program.md)に次のモデルと比較実験をまとめました。以下の測定結果は、信用誘導の有効性を検証したものではありません。
+[mAI Economy](https://www.toppymicros.com/Economy_AI_ERA_ja.html)は、信用創造を基礎に金融を捉え直し、AI版の窓口指導を研究する計画です。Thermo Creditはその測定基盤を担います。[合成データでの比較実験](docs/mai_benchmark.md)では、銀行や借り手の行動を8通りに設定し、6つの方策を比較しました。[研究計画](docs/mai_research_program.md)に検証範囲をまとめています。以下の測定結果は、信用誘導の有効性を検証したものではありません。
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17563220.svg)](https://doi.org/10.5281/zenodo.17563220)
 

@@ -1,7 +1,8 @@
 # mAI Economy: a credit-based research program
 
-Status: research plan, 8 September 2026. The closed-loop simulator described
-here is not yet implemented. Existing measurement code remains unchanged.
+The original plan dates to 8 September 2026. The [synthetic benchmark](mai_benchmark.md)
+implements steps 1–3 in a small model. Empirical calibration and validation
+remain open. The measurement code and MCP interface are unchanged.
 
 This is one Toppy research theme, not a replacement for its other projects.
 
