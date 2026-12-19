@@ -7,9 +7,9 @@ matplotlib==3.10.8
 seaborn==0.13.2
 requests==2.33.0
 kaleido==0.2.1
-Pillow==12.3.0
+Pillow==13.0.0
 pluggy==1.6.0
-mcp==2.1.1
+mcp==2.2.0
 pypdfium2==5.13.0
 lxml==6.1.0
 

@@ -30,6 +30,8 @@
 
 ## 実行方法
 
+依存関係を指定のバージョンに固定する場合は、Python 3.11 または 3.12 を使用してください。
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

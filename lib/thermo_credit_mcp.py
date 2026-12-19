@@ -16,7 +16,7 @@ from lib.thermo_credit_tools import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTALL_HINT = 'Install the MCP SDK first: pip install "mcp[cli]>=2.1,<3"'
+INSTALL_HINT = 'Install the MCP SDK with pip install "mcp[cli]>=2.2,<3"'
 
 
 def _pretty(payload: Mapping[str, Any]) -> str:
