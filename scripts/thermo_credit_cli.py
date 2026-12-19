@@ -34,7 +34,7 @@ def main() -> int:
     parser.add_argument("tool")
     parser.add_argument("--input", help="JSON input path")
     parser.add_argument("--repo-region", choices=["jp", "eu", "us"])
-    parser.add_argument("--limit", type=int)
+    parser.add_argument("--limit", type=int, help="Return the latest N complete repo observations")
     args = parser.parse_args()
     result = run_tool(args.tool, _payload(args))
     print(json.dumps(result, indent=2, ensure_ascii=False))
